@@ -94,18 +94,18 @@ public:
         return true;
     }
 
-    void display() {
-        cout << "\n--- Critical SOS Heap (Urgency 6-10) ---\n";
+ void display() {
+        cout << "\n--- critical sos heap (total: " << size << ") ---\n";
         if (size == 0) {
-            cout << "No critical SOS requests waiting.\n";
+            cout << "no critical sos requests waiting.\n";
             return;
         }
         for (int i = 0; i < size; i++) {
-            cout << "ID: " << arr[i].request_id
-                 << " | Camp: " << arr[i].camp_name
-                 << " | Supply: " << arr[i].supply_type
+            cout << "id: " << arr[i].request_id
+                 << " | camp: " << arr[i].camp_name
+                 << " | supply: " << arr[i].supply_type
                  << " (" << arr[i].supply_weight << " kg)"
-                 << " | Urgency: " << arr[i].urgency << "\n";
+                 << " | urgency: " << arr[i].urgency << "\n";
         }
     }
 

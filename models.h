@@ -170,14 +170,19 @@ public:
         }
     }
 
-    void delete_staff() {
+   void delete_staff() {
         string uname;
-        cout << "Enter username to delete: ";
+        cout << "enter username to delete: ";
         cin >> uname;
+
+        if (uname == "admin") {
+            cout << "cannot delete default admin account.\n";
+            return;
+        }
 
         int idx = find_user_index(uname);
         if (idx == -1) {
-            cout << "Account not found.\n";
+            cout << "account not found.\n";
             return;
         }
         for (int i = idx; i < user_count - 1; i++) {
@@ -185,7 +190,7 @@ public:
         }
         user_count--;
         save_users();
-        cout << "Staff account deleted.\n";
+        cout << "staff account deleted.\n";
     }
 };
 
