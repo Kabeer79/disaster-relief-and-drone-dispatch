@@ -20,8 +20,9 @@ public:
         return top == -1;
     }
 
-    void push(relief_request req) {
+   void push(relief_request req) {
         if (top >= 49) {
+            cout << "undo stack is full.\n";
             return;
         }
         top++;

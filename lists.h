@@ -65,22 +65,25 @@ public:
         return false;
     }
 
-    void display_forward() {
-        cout << "\n--- Active In-Transit Missions (Forward) ---\n";
+void display_forward() {
+        cout << "\n--- active in-transit missions (forward) ---\n";
         if (head == nullptr) {
-            cout << "No drones currently in transit.\n";
+            cout << "no drones currently in transit.\n";
             return;
         }
+        int total = 0;
         dll_node *curr = head;
         while (curr != nullptr) {
-            cout << "ID: " << curr->data.request_id
-                 << " | Camp: " << curr->data.camp_name
-                 << " | Supply: " << curr->data.supply_type
+            cout << "id: " << curr->data.request_id
+                 << " | camp: " << curr->data.camp_name
+                 << " | supply: " << curr->data.supply_type
                  << " (" << curr->data.supply_weight << " kg)"
-                 << " | Urgency: " << curr->data.urgency
-                 << " | Pilot: " << curr->data.assigned_pilot << "\n";
+                 << " | urgency: " << curr->data.urgency
+                 << " | pilot: " << curr->data.assigned_pilot << "\n";
             curr = curr->next;
+            total++;
         }
+        cout << "total active drones: " << total << "\n";
     }
 
     void display_backward() {
